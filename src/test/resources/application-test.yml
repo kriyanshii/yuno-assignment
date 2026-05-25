@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:payments;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+payment:
+  orchestration:
+    max-retries: 3
+    retry-delay-ms: 0
+    failover-enabled: true
+  idempotency:
+    ttl-hours: 1
+  provider-a:
+    failure-rate: 0.0
+  provider-b:
+    failure-rate: 0.0
